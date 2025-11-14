@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Faceless YouTube Class Review</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#e8f1ff;margin:0;display:flex;justify-content:center;align-items:center;height:100vh}
+  .card{background:#fff;border-radius:18px;padding:26px;width:92%;max-width:520px;box-shadow:0 8px 30px rgba(0,0,0,0.12);text-align:center}
+  h1{color:#0057d8;margin-bottom:10px}
+  input[type=text]{width:88%;padding:12px;margin:12px 0;border-radius:10px;border:1px solid #ccc;font-size:16px}
+  .btn{display:inline-block;padding:12px 18px;border-radius:12px;background:#007bff;color:#fff;border:none;cursor:pointer;font-weight:700}
+  .btn:hover{background:#28a745;}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Welcome — Faceless YouTube Class</h1>
+<p>Please enter your name/email and give your review.</p>
+<input id="studentName" type="text" placeholder="Enter your name/email" />
+<br>
+<button class="btn" onclick="goToForm()">Start Review</button>
+</div>
+
+<script>
+const FORM_LINK = "PASTE_YOUR_GOOGLE_FORM_LINK_HERE"; 
+const ENTRY_ID = ""; // optional: prefill name in Google Form, leave blank if not used
+
+function goToForm(){
+    const name = document.getElementById('studentName').value.trim();
+    if(name===""){ alert('Please enter your name/email'); return; }
+    let url = FORM_LINK;
+    if(ENTRY_ID){ const sep = url.includes('?') ? '&' : '?'; url = url+sep+encodeURIComponent(ENTRY_ID)+'='+encodeURIComponent(name); }
+    window.open(url,'_blank');
+}
+</script>
+</body>
+</html>
